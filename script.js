@@ -136,12 +136,19 @@ const CONFIG = {
   ],
 
   vendors: [
-    { role: "MC", name: "MC Zubby" },
+    { role: "MC", name: "Mc zubby & Iroko" },
     { role: "DJ", name: "DJ Skuba" },
     { role: "Photography", name: "GIG Studio & Wizzycraft Studio" },
-    { role: "Videography", name: "Samolivefilms" },
+    { role: "Videography", name: "Samofilmz & cfkfilmz" },
     { role: "Videography", name: "cfkfilmz" },
+    { role: "Event planner", name: "D-Walax concept" },
     { role: "Event Decoration", name: "Jokan Links" },
+    { role: "Hairstylist", name: "Chanty's Beautyglam" },
+    { role: "Gele artist", name: "Favourite Beauty Empire" },
+    { role: "Make-up", name: "Chanty's Beautyglam" },
+    { role: "Bride'Outfit", name: "Somfashion house" },
+    { role: "Groom's Outfit", name: "Vintrique Fashion " },
+    { role: "Groom's Outfit", name: "@Timothy" },
     { role: "Food", name: "Flavia's Place" },
     { role: "Food", name: "NANA TASTY Kitchen" },
     { role: "Website Design & Development", name: "G.O.C | Brand Strategist \u00D7 AI" }
