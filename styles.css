@@ -150,7 +150,7 @@ button{font:inherit;color:inherit;cursor:pointer}
    ========================================================== */
 .card{position:relative;background:radial-gradient(ellipse at 50% 0%,#fffdf6,var(--paper) 70%);padding:10px;border:1px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.35);color:var(--ink);overflow:hidden}
 .card::before{content:"";position:absolute;inset:8px;border:1px solid var(--gold-d);opacity:.7;pointer-events:none;z-index:3}
-.card-inner{position:relative;z-index:2;padding:78px 20px 84px;text-align:center}
+.card-inner{position:relative;z-index:2;padding:78px 20px 112px;text-align:center}
 .fl{position:absolute;z-index:1;width:min(40%,158px);height:auto;pointer-events:none;opacity:.96;--r:0deg;animation:drift 11s ease-in-out infinite alternate;will-change:transform}
 .fl-tl{top:-22px;left:-34px;--r:128deg}
 .fl-tr{top:-22px;right:-34px;--r:-128deg;animation-delay:-3s}
@@ -170,6 +170,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .amp-div{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 4px;color:var(--gold-d)}
 .amp-div svg{width:70px;height:12px}
 .amp-div span{font-size:2.6rem;line-height:1;padding:0 .1em}
+.fam{font-family:var(--f-head);font-size:1.02rem;letter-spacing:.08em;line-height:1.5;color:var(--main);text-transform:uppercase}
+.fam-and{font-size:2rem;margin:2px 0}
+.fam-note{font-style:italic;color:var(--muted);margin-top:4px}
+.card-venues{margin-top:22px;display:grid;gap:14px}
+.cv-lead{font-family:var(--f-sans);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.cv-name{font-family:var(--f-head);letter-spacing:.1em;color:var(--main)}
+.cv-addr{font-style:italic;color:var(--muted)}
 .join{margin:20px auto 10px;max-width:20rem;font-style:italic;font-size:1.25rem}
 .date-big{font-size:1.2rem;letter-spacing:.16em;color:var(--main)}
 .time-big{font-size:1rem;color:var(--muted);margin-top:4px}

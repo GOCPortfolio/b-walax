@@ -1,6 +1,6 @@
 # Benita & Dede Walax: wedding invitation website
 
-Tuesday, 22nd December 2026 · 10:00 AM · Owerri, Imo State
+Tuesday, 22nd December 2026 · 10:00 AM prompt · Owerri, Imo State
 
 ## 1. What is in this folder
 
@@ -16,8 +16,7 @@ Tuesday, 22nd December 2026 · 10:00 AM · Owerri, Imo State
 Open `script.js` and edit the `CONFIG` block at the top (names, date, venues, FAQ, gallery captions, toast, vendors, bank details, etc.). Do not edit below the line that says *APP CODE*.
 
 ### Still to fill in (placeholders)
-- `bride.parents` and `groom.parents` (hidden until filled). Note: the number 08039321330 you gave as the groom's parents line was used as the WhatsApp/RSVP number instead
-- `tagline` ("Two Hearts, One Covenant" is a placeholder)
+- Family names are in `CONFIG.card` (taken from your printed text)
 - `father` (Father of the Day), hidden until filled
 - `story` (intro, moments, closing line), hidden until filled
 - `gifts` (bank, account name, account number), hidden until filled

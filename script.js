@@ -8,17 +8,24 @@ const CONFIG = {
   siteUrl: "https://gocportfolio.github.io/b-walax/",
 
   couple: { altNames: "Benita and Dede Walax" },
-  bride:  { title: "Miss", given: "Benita Chikaodi", surname: "Anyiam", hero: "Benita",     parents: "" },   // parents: e.g. "Daughter of Mr & Mrs ..."
-  groom:  { title: "Mr",   given: "Dede Walax",      surname: "Ihezie", hero: "Dede Walax", parents: "" },   // parents: e.g. "Son of Mr & Mrs ..."
-  seal:   { letters: "B & W" },
-  hashtag: "#BWALAX2026",
-  tagline: "Two Hearts, One Covenant",                 // PLACEHOLDER: change to your own tagline
+  bride:  { title: "", given: "Benita Chikaodi", surname: "Anyiam", hero: "Benita",     parents: "" },   // parents: e.g. "Daughter of Mr & Mrs ..."
+  groom:  { title: "",   given: "Dede Walax",      surname: "Ihezie", hero: "Dede Walax", parents: "" },   // parents: e.g. "Son of Mr & Mrs ..."
+  card: {
+    familyA: "LATE MR. KELVIN I. ANYIAM & MRS. FELICIA ANYIAM of Orsu L.G.A.",
+    familyB: "LATE REV. E. U. IHEZIE & MRS. F. N. IHEZIE of Ihitte/Uboma L.G.A.",
+    familiesNote: "Both in Imo State",
+    request: "Respectfully request the honour of your presence at the Holy Matrimony of their beloved children",
+    closing: "As they begin their journey of love and togetherness"
+  },
+  seal:   { letters: "B-W" },
+  hashtag: "#B-WALAX2026",
+  tagline: "Two Hearts, One Love, One Forever",
 
   date: {
     iso: "2026-12-22T10:00:00+01:00",                  // exact start, Lagos time (WAT, UTC+1)
     durationHours: 6,
     long: "Tuesday, 22nd December 2026",
-    time: "10:00 AM",
+    time: "10:00 AM PROMPT",
     tz: "WAT",
     city: "Owerri, Imo State",
     calendarTitle: "Wedding of Benita & Dede Walax",
@@ -45,17 +52,17 @@ const CONFIG = {
   venues: [
     {
       role: "Ceremony",
-      name: "Assemblies of God Church Amakaohia",
+      name: "Assemblies of God Church, Amakaohia",
       sub: "",
-      address: "Orlu Road, behind First Bank, Amakaohia, Owerri, Imo State",
+      address: "By First Bank, Orlu Road, Owerri",
       mapQuery: "Assemblies of God Church Amakaohia, Orlu Road, Amakaohia, Owerri, Imo State, Nigeria",
       mapsUrl: "https://share.google/l8t1Ovq54AWus89Qp"
     },
     {
       role: "Reception",
-      name: "Forest Event Centre",
-      sub: "",
-      address: "PH Road by Concord Junction, beside Priceless Supermarket, Owerri",
+      name: "Foret Event Centre",
+      sub: "Follows immediately after the ceremony",
+      address: "Off PH Road, beside Priceless Supermarket, Owerri",
       mapQuery: "Forest Event Centre, PH Road by Concord Junction, Owerri, Imo State, Nigeria",
       mapsUrl: "https://share.google/uggdfu2TyFlOFfxEF"
     }
@@ -89,12 +96,11 @@ const CONFIG = {
   ],
 
   toast: [
-    "Here's to love that is patient and kind,",
-    "to two hearts that found their home in each other,",
-    "to laughter that lingers long after the music fades,",
-    "and to a covenant made in faith and sealed with joy.",
-    "May every year ahead be sweeter than the one before.",
-    "To Benita and Dede Walax: to love, to life, to forever!"
+    "To a love that grows stronger,",
+    "a home filled with peace and happiness,",
+    "and a marriage forever blessed by God.",
+    "\u2764\uFE0F Two Hearts, One Love, One Forever. \uD83D\uDC8D",
+    "B-WALAX 2026 \u2764\uFE0F"
   ],
 
   rsvp: {
@@ -130,7 +136,15 @@ const CONFIG = {
   ],
 
   vendors: [
-    { role: "Website Design & Development", name: "G.O.C | Brand Strategist × AI" }
+    { role: "MC", name: "MC Zubby" },
+    { role: "DJ", name: "DJ Skuba" },
+    { role: "Photography", name: "GIG Studio & Wizzycraft Studio" },
+    { role: "Videography", name: "Samolivefilms" },
+    { role: "Videography", name: "cfkfilmz" },
+    { role: "Event Decoration", name: "Jokan Links" },
+    { role: "Food", name: "Flavia's Place" },
+    { role: "Food", name: "NANA TASTY Kitchen" },
+    { role: "Website Design & Development", name: "G.O.C | Brand Strategist \u00D7 AI" }
   ],
 
   footer: {
@@ -512,6 +526,12 @@ const QR = (function () {
     [open, dir].forEach(a => { a.target = '_blank'; a.rel = 'noopener'; }); row.append(open, dir); card.append(row); vl.append(card);
   });
 
+  const cv = $('#cardVenues');
+  V.forEach((v, i) => { const d = el('div', 'cv');
+    if (i === 0) d.append(el('p', 'cv-name', v.name.toUpperCase()), el('p', 'cv-addr', v.address));
+    else d.append(el('p', 'cv-lead', 'Reception follows immediately at'), el('p', 'cv-name', v.name.toUpperCase()), el('p', 'cv-addr', v.address));
+    cv.append(d); });
+
   /* ---------- optional sections ---------- */
   if (C.father.name) { $('#father').hidden = false; $('#fatherName').textContent = C.father.name; if (C.father.role) $('#fatherRole').textContent = C.father.role; else $('#fatherRole').hidden = true; }
   if (C.story.moments.length || C.story.intro || C.story.closing) {
@@ -685,7 +705,7 @@ const QR = (function () {
   function passBlob() { return new Promise(r => $('#passCanvas').toBlob(r, 'image/png')); }
   $('#passDl').addEventListener('click', async () => {
     const p = savedPass(); const b = await passBlob(); const url = URL.createObjectURL(b); const a = document.createElement('a');
-    a.href = url; a.download = 'BWalax-entry-pass' + (p ? '-' + p.code : '') + '.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); toast('Pass downloaded');
+    a.href = url; a.download = 'B-Walax-entry-pass' + (p ? '-' + p.code : '') + '.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); toast('Pass downloaded');
   });
   $('#passShare').addEventListener('click', async () => {
     const b = await passBlob(); const f = new File([b], 'wedding-entry-pass.png', { type: 'image/png' });
