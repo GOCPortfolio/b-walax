@@ -215,6 +215,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .father-name{font-size:1.3rem;margin-top:8px}
 .father-role{font-style:italic;color:var(--gold-l);margin-top:4px}
 
+/* ---------- wedding party ---------- */
+.party-grp{margin-top:34px}
+.party-grp h3{font-size:1.05rem;letter-spacing:.3em;color:var(--gold-d);margin-bottom:12px}
+.party-names li{padding:7px 0;border-bottom:1px solid rgba(124,90,29,.2);font-size:1.2rem;color:var(--main)}
+.party-names li:last-child{border-bottom:0}
+
 /* ---------- story ---------- */
 .story-intro{max-width:34rem;margin:12px auto 30px;font-size:1.22rem;color:var(--muted)}
 .timeline{display:grid;gap:38px}
@@ -385,6 +391,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   .venues{grid-template-columns:1fr 1fr;gap:34px;align-items:stretch}
   .venue{padding:40px 30px 34px}
 
+  .party-names{columns:3;column-gap:40px}
+  .party-names li{break-inside:avoid}
+  #party .wrap{width:min(100% - 64px,900px)}
   .timeline{grid-template-columns:repeat(3,1fr);gap:40px}
   .moment .frame{width:100%}
 

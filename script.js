@@ -70,6 +70,13 @@ const CONFIG = {
 
   father: { name: "", role: "" },                      // PLACEHOLDER: fill to show the "Father of the Day" section
 
+  party: [
+    { title: "Groomsmen", names: ["Chukwuemeka Nwokeke (Iroko)", "Mr. Austin Abuchi", "Amb. Prince Nnadozie", "Hon. Sam Okpara", "Mr. Tee Tochi Nnademere", "Ohaji Reginald Chijioke", "Patrick Stanley", "Uchenna Carolus", "Valentine Chijioke", "Sherrif Onuimo", "Njoku Prince", "Rex Okoronkwo", "Victor Nwoko", "Ebube Mbah", "Sunny Arum", "Charles Okafor"] },
+    { title: "Men in Suits", names: ["Smart", "Touch", "Sly", "Kingsley", "Daniel", "David"] },
+    { title: "Bridal Train", names: ["Favy", "Ann", "Sunshine", "Sommzy", "Princess", "Faith"] },
+    { title: "Ashiebi", names: ["Shuga", "Diya", "Jane", "Golden Pearl", "Debby", "Mimi", "Mira", "Omenwa", "Nurse Presh", "Presh", "Big Nana", "Omah", "Luchy", "Sommy", "Ujunwa"] }
+  ],
+
   story: {                                              // PLACEHOLDER: fill to show the "Our Story" section
     intro: "",
     moments: [
@@ -136,19 +143,12 @@ const CONFIG = {
   ],
 
   vendors: [
-    { role: "MC", name: "Mc zubby & Iroko" },
+    { role: "MC", name: "MC Zubby" },
     { role: "DJ", name: "DJ Skuba" },
     { role: "Photography", name: "GIG Studio & Wizzycraft Studio" },
-    { role: "Videography", name: "Samofilmz & cfkfilmz" },
+    { role: "Videography", name: "Samolivefilms" },
     { role: "Videography", name: "cfkfilmz" },
-    { role: "Event planner", name: "D-Walax concept" },
     { role: "Event Decoration", name: "Jokan Links" },
-    { role: "Hairstylist", name: "Chanty's Beautyglam" },
-    { role: "Gele artist", name: "Favourite Beauty Empire" },
-    { role: "Make-up", name: "Chanty's Beautyglam" },
-    { role: "Bride'Outfit", name: "Somfashion house" },
-    { role: "Groom's Outfit", name: "Vintrique Fashion " },
-    { role: "Groom's Outfit", name: "@Timothy" },
     { role: "Food", name: "Flavia's Place" },
     { role: "Food", name: "NANA TASTY Kitchen" },
     { role: "Website Design & Development", name: "G.O.C | Brand Strategist \u00D7 AI" }
@@ -547,6 +547,10 @@ const QR = (function () {
       const li = el('li', 'moment'); const fr = el('div', 'frame'); const im = new Image(); im.src = m.photo; im.alt = m.alt || m.title; im.loading = 'lazy'; im.decoding = 'async'; im.width = 600; im.height = 700; fr.append(im);
       li.append(fr, el('p', 'm-label', m.label), el('h3', null, m.title), el('p', null, m.text)); $('#timeline').append(li);
     });
+  }
+  if (C.party && C.party.length) {
+    $('#party').hidden = false;
+    C.party.forEach(g => { const b = el('div', 'party-grp'); b.append(el('h3', 'caps', g.title)); const ul = el('ul', 'party-names'); g.names.forEach(n => ul.append(el('li', null, n))); b.append(ul); $('#partyList').append(b); });
   }
   if (C.gifts.accountNumber) {
     $('#gifts').hidden = false; $('#giftMsg').textContent = C.gifts.message; $('#bankName').textContent = C.gifts.bank; $('#bankNum').textContent = C.gifts.accountNumber; $('#bankAcc').textContent = C.gifts.accountName;
